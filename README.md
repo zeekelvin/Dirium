@@ -1,14 +1,14 @@
-# Dirium Monorepo (Scaffold)
+# Dirium Monorepo (Lean Track)
 
-Workspace layout for the Dirium P1 build using the Lean (Vercel + Supabase) track.
+Workspace layout for Dirium P1 using Vercel + Supabase.
 
 - `apps/web`: Next.js App Router frontend.
-- `packages/db`: Database schema and migrations (Supabase/Postgres compatible).
-- `.github/workflows/ci.yml`: CI placeholder for lint/typecheck once dependencies are installed.
+- `packages/db`: Database schema/migrations (Supabase/Postgres).
+- `.github/workflows/ci.yml`: CI placeholder for lint/typecheck.
 
-Quick scripts:
-- `npm run dev:web` – start the web app (after installing dependencies inside `apps/web`).
-- `npm run lint` / `npm run build` – delegate to the web app scripts.
-- `npm run format` – Prettier check via the web app config.
+Scripts:
+- `npm run dev:web` – start web app.
+- `npm run lint` / `npm run build` – delegated to web app.
+- `npm run format` – Prettier check.
 
-Set up `.env` (or `.env.local`) at the repo root with values from `.env.example` before running locally.
+Create `.env` or `.env.local` from `.env.example` before running locally.

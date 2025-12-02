@@ -1,0 +1,23 @@
+{
+  "name": "dirium",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "overrides": {
+    "next": "14.2.5",
+    "eslint": "8.57.1",
+    "eslint-config-next": "14.2.5"
+  },
+  "scripts": {
+    "dev:web": "npm --prefix apps/web run dev",
+    "build": "npm --prefix apps/web run build",
+    "lint": "npm --prefix apps/web run lint",
+    "format": "npm --prefix apps/web run format"
+  }
+}
