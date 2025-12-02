@@ -1,8 +1,16 @@
 import Link from "next/link";
+import type { Route } from "next";
 import AccountMenu from "../components/AccountMenu";
 import AuthPanel from "../components/AuthPanel";
 
-const pillars = [
+type Pillar = {
+  title: string;
+  body: string;
+  icon: string;
+  href: Route;
+};
+
+const pillars: Pillar[] = [
   {
     title: "Equipment Rental",
     body: "Browse and rent heavy machinery with escrowed payouts and checklists.",
@@ -79,16 +87,16 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 md:px-8">
           <div className="text-xl font-black tracking-tight">DIRIUM.com</div>
           <nav className="hidden items-center gap-6 text-sm font-semibold md:flex">
-            <Link href="#equipment" className="hover:text-accent-200">
+            <Link href="/#equipment" className="hover:text-accent-200">
               Equipment Rental
             </Link>
-            <Link href="#parts" className="hover:text-accent-200">
+            <Link href="/#parts" className="hover:text-accent-200">
               Spare Parts
             </Link>
-            <Link href="#loads" className="hover:text-accent-200">
+            <Link href="/#loads" className="hover:text-accent-200">
               Freight & Load Board
             </Link>
-            <Link href="#clearing" className="hover:text-accent-200">
+            <Link href="/#clearing" className="hover:text-accent-200">
               Clearing Agent
             </Link>
           </nav>
@@ -234,7 +242,15 @@ export default function HomePage() {
                   ))}
                 </ul>
                 <Link
-                  href={`/${v.id === "equipment" ? "equipment" : v.id === "parts" ? "parts" : v.id === "loads" ? "loads" : "clearing"}`}
+                  href={
+                    (v.id === "equipment"
+                      ? "/equipment"
+                      : v.id === "parts"
+                      ? "/parts"
+                      : v.id === "loads"
+                      ? "/loads"
+                      : "/clearing") as Route
+                  }
                   className="mt-1 inline-flex items-center text-sm font-semibold text-brand-800 hover:text-brand-900"
                 >
                   {v.cta} →
